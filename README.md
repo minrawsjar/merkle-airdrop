@@ -1,66 +1,63 @@
-## Foundry
+# Merkle Airdrop Extravaganza
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Learn how to implement **Merkle-style airdrops** with digital signatures using Foundry. This project is part of the Cyfrin Advanced Foundry Curriculum and teaches you how to build a secure, audit-friendly airdrop system. :contentReference[oaicite:0]{index=0}
 
-Foundry consists of:
+---
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+##  Features
 
-## Documentation
+- **Generate Merkle proofs** for a whitelist of recipients.  
+- **Deploy a Merkle Airdrop contract** that verifies claims via proofs.  
+- **Support multiple environments**:
+  - Local deployment via Anvil
+  - zkSync—theory-to-practice for L2 deployment  
+- **Signature-based claim validation** for added security.  
+- **Claim replay protection** and “already claimed” checks.  
+- **Full testing & gas analysis** using Forge.  
+- Support for **zkSync Sepolia and local zkSync Node** interactions. :contentReference[oaicite:1]{index=1}
 
-https://book.getfoundry.sh/
+---
 
-## Usage
+##  Tech Stack
 
-### Build
+- **Solidity** — Smart contract language  
+- **Foundry** — Forge, Cast, and Anvil for development, testing, and deployment  
+- **zkSync Foundry Extension (optional)** — zkSync-compatible deployments  
+- **Makefile scripts** — Automate proof generation, deployment, claim, and testing flows
 
-```shell
-$ forge build
-```
+---
 
-### Test
+##  Quick Developer Setup
 
-```shell
-$ forge test
-```
+Run these commands from the project root:
 
-### Format
+```bash
+# Build & install dependencies
+make
 
-```shell
-$ forge fmt
-```
+# Or
+forge install && forge build
 
-### Gas Snapshots
+# Generate Merkle proofs
+make merkle
 
-```shell
-$ forge snapshot
-```
+# Start a local Anvil node
+make anvil
 
-### Anvil
+# Deploy to local Anvil network
+make deploy
 
-```shell
-$ anvil
-```
+# Sign and claim an airdrop via scripts
+make sign
+make claim
 
-### Deploy
+# Optional: deploy to zkSync local node
+make zk-anvil
+make deploy-zk
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
+# Run tests & estimate gas usage
+forge test
+forge snapshot
 
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+# Format code
+forge fmt
